@@ -22,7 +22,7 @@ export default function SignUpButton({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const defaultClasses = "h-[52px] px-6 flex items-center gap-2 text-sm font-medium text-white bg-accent-blue rounded-xl hover:bg-accent-blue-hover shadow-lg shadow-accent-blue/20 hover:shadow-accent-blue/40 transition-all duration-200 hover:-translate-y-[1px]";
+  const defaultClasses = "h-[44px] px-5 flex items-center gap-2 text-sm font-medium text-white bg-accent-blue hover:bg-accent-blue-hover border border-accent-blue hover:border-accent-blue-hover rounded-xl transition-all duration-200 shadow-sm";
 
   return (
     <div className={`relative ${isFullHero ? "w-full sm:w-auto" : ""}`} ref={dropdownRef}>
