@@ -484,7 +484,7 @@ export default function CreatorsPage() {
           <div className="mt-2 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {filteredCreators.map((creator) => (
               <CreatorCard
-                key={creator.handle}
+                key={creator.handle || creator.name}
                 creator={creator}
                 onOpen={(selected, index) => setActiveModal({ creator: selected, index })}
               />

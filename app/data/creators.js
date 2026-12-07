@@ -346,7 +346,12 @@ export const CREATORS = [
     category: "apparel",
     categoryName: "Apparel & Fashion",
     avatar: "",
-    videos: [],
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Vedika%20dixit/Vedika%20Dixit%201%20Mom%20was%20right%20about%20hair%20oil%20all%20along!.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Vedika%20dixit/Vedika%20Dixit%202%20My%20most%20loved%20products%20which%20you%20can%20buy%20from%20Nykaa%20hot%20pink%20sale%20at%20good%20discount.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Vedika%20dixit/Vedika%20Dixit%203%20I%20can%20do%20my%20full%20face%20of%20makeup%20with%20just%20one%20product.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Vedika%20dixit/Vedika%20Dixit%204%20fav%20on%20the%20list%20mydoto_life%20bag.mp4"
+    ],
   },
   {
     name: "Arpita Diya Roy",
@@ -386,7 +391,11 @@ export const CREATORS = [
     category: "apparel",
     categoryName: "Apparel & Fashion",
     avatar: "",
-    videos: [],
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Shravanasandhya/Shravanasandhya%201%20setter%20and%20blotter%20gel%20compact.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Shravanasandhya/Shravanasandhya%202%20gold%20jewellery%20offers%20on%20swarna%20kanchi.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Shravanasandhya/Shravanasandhya%203%20Plix%20flaxseed%20shampoo%20&%20conditioner.mp4"
+    ],
   },
   {
     name: "Debashrita Chakraborty",
@@ -430,6 +439,112 @@ export const CREATORS = [
     videos: [
       "https://ik.imagekit.io/xmlyox01a/Aurelia%20Menezes_/Aurelia%20Menezes%201%20The%20jewellery%20every%20Pinterest%20girl%20needs..mp4?updatedAt=1786174768102",
       "https://ik.imagekit.io/xmlyox01a/Aurelia%20Menezes_/Aurelia%20Menezes%202%20.mp4?updatedAt=1786174772245"
+    ],
+  },
+  {
+    name: "Asra Qureshi",
+    followers: "35",
+    niche: "Visual Storytelling | UGC",
+    handle: "@moonlitstudio.creates",
+    instagram: "https://www.instagram.com/moonlitstudio.creates/",
+    category: "",
+    categoryName: "",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Asra%20Qureshi/Asra%20Qureshi_%20The%20Moonlit%20Studio-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Asra%20Qureshi/Asra%20Qureshi_%20The%20Moonlit%20Studio-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Asra%20Qureshi/Asra%20Qureshi_%20The%20Moonlit%20Studio-3.mp4"
+    ],
+  },
+  {
+    name: "Divyanshi Jain",
+    followers: "2063",
+    niche: "Beauty • Fashion • Lifestyle",
+    handle: "@divyanshiithisside",
+    instagram: "https://www.instagram.com/divyanshiithisside/",
+    category: "cosmetics",
+    categoryName: "Cosmetics & Beauty",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Divyanshi%20Jain/Divyanshi%20Jain-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Divyanshi%20Jain/Divyanshi%20Jain-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Divyanshi%20Jain/Divyanshi%20Jain-3.mp4"
+    ],
+  },
+  {
+    name: "Priya Vadlamani",
+    followers: "",
+    niche: "",
+    handle: "@priyavadllamani",
+    instagram: "https://www.instagram.com/priyavadllamani/",
+    category: "",
+    categoryName: "",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Priya%20Vadilamani/Priya%20Vadilamani-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Priya%20Vadilamani/Priya%20Vadilamani-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Priya%20Vadilamani/Priya%20Vadilamani-3.mp4"
+    ],
+  },
+  {
+    name: "Ruby Chauhan",
+    followers: "3320",
+    niche: "Reels | UGC | Brand Collaborations",
+    handle: "@asli_ruby",
+    instagram: "https://www.instagram.com/asli_ruby/",
+    category: "",
+    categoryName: "",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Ruby%20Chauhan/Ruby%20Chauhan-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Ruby%20Chauhan/Ruby%20Chauhan-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Ruby%20Chauhan/Ruby%20Chauhan-3.mp4"
+    ],
+  },
+  {
+    name: "Siri",
+    followers: "758",
+    niche: "Skincare | Fashion | beauty",
+    handle: "@ugcbysirii",
+    instagram: "https://www.instagram.com/ugcbysirii/",
+    category: "cosmetics",
+    categoryName: "Cosmetics & Beauty",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Siri/Siri-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Siri/Siri-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Siri/Siri-3.mp4"
+    ],
+  },
+  {
+    name: "Soja",
+    followers: "13.2k",
+    niche: "Beauty & Fashion",
+    handle: "@life_with_soja",
+    instagram: "https://www.instagram.com/life_with_soja/",
+    category: "cosmetics",
+    categoryName: "Cosmetics & Beauty",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Soja/Soja-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Soja/Soja-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Soja/Soja-3.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Soja/Soja-4.mp4"
+    ],
+  },
+  {
+    name: "Steffi Rose Joseph Arjun",
+    followers: "43.4k",
+    niche: "Indian Saree Drapes | Fashion",
+    handle: "@steffirosejoseph",
+    instagram: "https://www.instagram.com/steffirosejosepharjun/",
+    category: "apparel",
+    categoryName: "Apparel & Fashion",
+    avatar: "",
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Steffi%20Rose%20Joseph%20Arjun/Steffi%20Rose%20Joseph%20Arjun-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Steffi%20Rose%20Joseph%20Arjun/Steffi%20Rose%20Joseph%20Arjun-2.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Steffi%20Rose%20Joseph%20Arjun/Steffi%20Rose%20Joseph%20Arjun-3.mp4"
     ],
   },
 ];
