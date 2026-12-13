@@ -10,6 +10,9 @@ export const CATEGORIES = [
   { id: "home", label: "Home & Lifestyle", icon: "🏠" },
 ];
 
+// Set to true to show creators' Instagram handles and profile links again
+export const SHOW_CREATOR_INSTAGRAM = false;
+
 export const CATEGORIES_WITH_ALL = [
   { id: "all", label: "All Creators", icon: "✨" },
   ...CATEGORIES,
@@ -248,7 +251,11 @@ export const CREATORS = [
     category: "children",
     categoryName: "Children & Family",
     avatar: "",
-    videos: [],
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Tooba%20Waqar/Tooba%20Waqar-1.mp4?updatedAt=1797148182513",
+      "https://ik.imagekit.io/xmlyox01a/Tooba%20Waqar/Tooba%20Waqar-2.mp4?updatedAt=1797148182262",
+      "https://ik.imagekit.io/xmlyox01a/Tooba%20Waqar/Tooba%20Waqar-3.mp4?updatedAt=1797148179983"
+    ],
   },
   {
     name: "Sakshi Kolhe",
@@ -335,7 +342,10 @@ export const CREATORS = [
     category: "home",
     categoryName: "Home & Lifestyle",
     avatar: "",
-    videos: [],
+    videos: [
+      "https://ik.imagekit.io/xmlyox01a/Saraswati%20yenamalla/Saraswati%20Yenamalla-1.mp4",
+      "https://ik.imagekit.io/xmlyox01a/Saraswati%20yenamalla/Saraswati%20Yenamalla-2.mp4"
+    ],
   },
   {
     name: "Vedika Dixit",

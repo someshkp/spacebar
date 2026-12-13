@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
-import { CATEGORIES_WITH_ALL, CREATORS, getAvatarUrl } from "../data/creators";
+import { CATEGORIES_WITH_ALL, CREATORS, SHOW_CREATOR_INSTAGRAM, getAvatarUrl } from "../data/creators";
 
 /* ─── Media helpers ─── */
 const isImage = (url) => /\.(jpe?g|png|webp)$/i.test(url.split("?")[0]);
@@ -180,16 +180,18 @@ function CreatorCard({ creator, onOpen }) {
             <h2 className="truncate text-sm font-bold text-white sm:text-base" title={creator.name}>
               {creator.name}
             </h2>
-            <a
-              href={creator.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`Open ${creator.handle} on Instagram`}
-              className="flex items-center gap-1 text-xs text-white/60 transition-colors hover:text-accent-blue"
-            >
-              <InstagramIcon className="h-3.5 w-3.5 flex-shrink-0" />
-              <span className="truncate">{creator.handle}</span>
-            </a>
+            {SHOW_CREATOR_INSTAGRAM && (
+              <a
+                href={creator.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Open ${creator.handle} on Instagram`}
+                className="flex items-center gap-1 text-xs text-white/60 transition-colors hover:text-accent-blue"
+              >
+                <InstagramIcon className="h-3.5 w-3.5 flex-shrink-0" />
+                <span className="truncate">{creator.handle}</span>
+              </a>
+            )}
           </div>
         </div>
 
@@ -219,6 +221,7 @@ function PortfolioModal({ creator, initialIndex, onClose }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const dialogRef = useRef(null);
   const active = creator.videos[currentIndex];
+  const ProfileHeader = SHOW_CREATOR_INSTAGRAM ? "a" : "div";
 
   // A native modal dialog sits above the navbar, traps focus and closes on Escape
   useEffect(() => {
@@ -260,21 +263,25 @@ function PortfolioModal({ creator, initialIndex, onClose }) {
         </div>
 
         <div className="flex flex-shrink-0 flex-col gap-4 p-4 md:w-[360px] md:gap-6 md:overflow-y-auto md:p-6">
-          <a
-            href={creator.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`Open ${creator.handle} on Instagram`}
+          <ProfileHeader
+            {...(SHOW_CREATOR_INSTAGRAM && {
+              href: creator.instagram,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              title: `Open ${creator.handle} on Instagram`,
+            })}
             className="group/profile mr-12 flex items-center gap-3"
           >
             <Avatar creator={creator} className="h-12 w-12 text-base md:h-14 md:w-14" />
             <div className="min-w-0">
               <h2 className="truncate text-lg font-bold">{creator.name}</h2>
-              <span className="block truncate text-sm text-white/60 transition-colors group-hover/profile:text-accent-blue">
-                {creator.handle}
-              </span>
+              {SHOW_CREATOR_INSTAGRAM && (
+                <span className="block truncate text-sm text-white/60 transition-colors group-hover/profile:text-accent-blue">
+                  {creator.handle}
+                </span>
+              )}
             </div>
-          </a>
+          </ProfileHeader>
 
           <dl className="hidden space-y-3 text-sm md:block">
             {[
@@ -316,16 +323,18 @@ function PortfolioModal({ creator, initialIndex, onClose }) {
           </div>
 
           <div className="mt-auto flex flex-shrink-0 flex-col gap-2.5">
-            <a
-              href={creator.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/10"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              View Instagram profile
-              <ExternalIcon className="h-3.5 w-3.5 text-white/60" />
-            </a>
+            {SHOW_CREATOR_INSTAGRAM && (
+              <a
+                href={creator.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/10"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                View Instagram profile
+                <ExternalIcon className="h-3.5 w-3.5 text-white/60" />
+              </a>
+            )}
             <Link
               href="/onboarding/brand"
               className="flex h-12 items-center justify-center rounded-xl bg-accent-blue text-sm font-semibold text-white transition-colors hover:bg-accent-blue-hover"
