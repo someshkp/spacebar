@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
+import LiveCreators from "../components/LiveCreators";
 import { CATEGORIES_WITH_ALL, CREATORS, SHOW_CREATOR_INSTAGRAM, getAvatarUrl } from "../data/creators";
 
 /* ─── Media helpers ─── */
@@ -397,6 +398,8 @@ export default function CreatorsPage() {
       <Navbar />
 
       <main className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6">
+        <LiveCreators />
+
         {/* Header */}
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>

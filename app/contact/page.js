@@ -211,7 +211,7 @@ ${formData.message || "No specific message provided."}
                         Schedule Your Session
                       </h2>
                       <p className="text-xs sm:text-sm text-white/50 mt-1">
-                        Fill in your details and we'll reach out within 2 hours.
+                        Fill in your details and we&apos;ll reach out within 2 hours.
                       </p>
                     </div>
                     <span className="text-[11px] font-semibold text-accent-blue uppercase tracking-wider bg-accent-blue/10 px-3 py-1 rounded-full border border-accent-blue/20">

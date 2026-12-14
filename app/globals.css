@@ -7,6 +7,8 @@
   --color-accent-blue-hover: #3A7AFF;
   --color-accent-blue-light: rgba(79, 140, 255, 0.1);
   --color-accent-blue-glow: rgba(79, 140, 255, 0.3);
+  --color-studio-blue: #2F6BF0;
+  --color-studio-card: #15181D;
   --color-light-gray: #F5F5F5;
   --color-text-gray: #6B7280;
   --color-border-gray: #E5E7EB;
@@ -214,12 +216,29 @@ body {
   background-size: 60px 60px;
 }
 
+/* ── Studio ── */
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-slow { animation: orbit 90s linear infinite; }
+  .orbit-slow-back { animation: orbit 90s linear infinite reverse; }
+  .orbit-slower { animation: orbit 150s linear infinite reverse; }
+  .orbit-slower-back { animation: orbit 150s linear infinite; }
+}
+html:has(.studio), body:has(.studio) { background: var(--color-primary-black); color-scheme: dark; }
+
 /* ── Scrollbar styling ── */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--color-light-gray);
+}
+html:has(.studio)::-webkit-scrollbar-track,
+body:has(.studio)::-webkit-scrollbar-track,
+.studio ::-webkit-scrollbar-track {
+  background: var(--color-primary-black);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-text-gray);
