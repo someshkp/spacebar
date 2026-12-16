@@ -76,7 +76,7 @@ export async function api(path, { method = 'GET', body, anonymous = false } = {}
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status === 401 && token) clearSession();
-    throw Object.assign(new Error(data.message || 'Request failed. Please try again.'), { status: response.status });
+    throw Object.assign(new Error((data.message || 'Request failed. Please try again.') + (data.requestId ? ` (Reference: ${data.requestId})` : '')), { status: response.status });
   }
   if (path === '/me' && data.user) updateSessionUser(data.user);
   return data;

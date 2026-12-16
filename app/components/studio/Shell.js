@@ -11,7 +11,7 @@ import { Avatar, Loading, time } from "./ui";
 const NAV = {
   creator: { title: "Creator Studio", links: [["Overview", "/dashboard/creator", "home"], ["Invitations", "/dashboard/creator/invitations", "mail"], ["Collaborations", "/collaborations", "chat"], ["Profile & portfolio", "/onboarding/creator", "user"]] },
   business: { title: "Brand Studio", links: [["Overview", "/dashboard/brand", "home"], ["Campaigns", "/dashboard/brand/campaigns", "megaphone"], ["Find creators", "/dashboard/brand/discover", "search"], ["Collaborations", "/collaborations", "chat"], ["Brand profile", "/onboarding/brand", "store"]] },
-  admin: { title: "Spacebar Admin", links: [["Overview", "/admin", "home"], ["Creators", "/admin/creators", "users"], ["Brands", "/admin/brands", "store"], ["Campaigns", "/admin/campaigns", "megaphone"], ["Collaborations", "/admin/collaborations", "chat"], ["Accounts", "/admin/users", "shield"], ["Audit log", "/admin/audit", "list"], ["Settings", "/admin/settings", "settings"]] },
+  admin: { title: "Spacebar Admin", links: [["Overview", "/admin", "home"], ["Creators", "/admin/creators", "users"], ["Brands", "/admin/brands", "store"], ["Campaigns", "/admin/campaigns", "megaphone"], ["Collaborations", "/admin/collaborations", "chat"], ["Accounts", "/admin/users", "shield"], ["Audit log", "/admin/audit", "list"], ["System logs", "/admin/logs", "pulse"], ["Settings", "/admin/settings", "settings"]] },
 };
 const requiredRole = (path) => (path.startsWith("/admin") ? "admin" : /^\/(dashboard|onboarding)\/creator/.test(path) ? "creator" : /^\/(dashboard|onboarding)\/brand/.test(path) ? "business" : null);
 
