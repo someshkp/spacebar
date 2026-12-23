@@ -3,16 +3,16 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api } from "../../lib/api";
 import { useAction } from "../../lib/hooks";
-import Brief from "./Brief";
+import Brief, { isVideo } from "./Brief";
 import { Button, Card, Check, Chips, Field, Input, ListInput, Notice, PageHeader, Select, Textarea, money } from "./ui";
 
 const STEPS = ["Campaign", "Audience", "Creators", "Budget & timeline", "Brief", "Review"];
 const KEYS = {
   1: ["title", "objective", "productName"],
   2: ["niche", "subcategories", "audienceAgeMin", "audienceAgeMax", "audienceGender", "audienceInterests", "languages", "city", "state", "locationRequired"],
-  3: ["platform", "contentFormats", "creatorCount", "followersMin", "followersMax"],
+  3: ["platform", "contentFormats", "creatorCount", "followersMin", "followersMax", "deliverables", "revisions"],
   4: ["totalBudget", "creatorBudget", "metaAdSpend", "startDate", "deadline"],
-  5: ["productDetails", "deliverables", "instructions", "referenceLinks", "usageRights", "revisions", "shippingRequired", "exclusivity", "expectedOutcome"],
+  5: ["productDetails", "instructions", "referenceLinks", "usageRights", "shippingRequired", "exclusivity", "expectedOutcome"],
 };
 const BLANK = {
   title: "", objective: "", productName: "", niche: "", subcategories: [], audienceGender: "any", audienceInterests: [], languages: [], city: "", state: "", locationRequired: false,
@@ -32,7 +32,9 @@ export default function CampaignForm({ campaign, options, feePercent, initialSte
 
   const save = (next) => run(async () => {
     const body = Object.fromEntries(KEYS[step].map((key) => [key, form[key] ?? null]));
-    if (body.deliverables) body.deliverables = body.deliverables.filter((d) => d.format).map((d) => ({ ...d, quantity: Number(d.quantity) }));
+    // One deliverable per chosen format; a count of 0 leaves that format out.
+    if (body.deliverables) body.deliverables = body.deliverables.filter((d) => form.contentFormats.includes(d.format) && Number(d.quantity) > 0).map((d) => ({ format: d.format, quantity: Number(d.quantity) }));
+    if ("revisions" in body) body.revisions = body.revisions === "" ? 0 : Number(body.revisions);
     if (!campaign) {
       const created = (await api("/campaigns", { method: "POST", body })).campaign;
       return router.replace(`/dashboard/brand/campaigns/${created.id}/edit?step=2`);
@@ -44,7 +46,12 @@ export default function CampaignForm({ campaign, options, feePercent, initialSte
   });
   const submit = () => run(async () => { await api(`/campaigns/${campaign.id}/submit`, { method: "POST" }); router.push(`/dashboard/brand/campaigns/${campaign.id}`); });
   const draftBrief = () => ai.run(async () => { const result = await api("/ai/campaign-brief", { method: "POST", body: form }); setForm((old) => ({ ...old, ...result })); });
-  const setDeliverable = (index, changes) => set("deliverables")(form.deliverables.map((d, i) => (i === index ? { ...d, ...changes } : d)));
+  const quantity = (format) => form.deliverables.find((d) => d.format === format)?.quantity ?? 0;
+  const setQuantity = (format, value) => setForm((old) => ({ ...old, deliverables: [...old.deliverables.filter((d) => d.format !== format), { format, quantity: value }] }));
+  // Picking a format adds it with a count of 1; dropping one removes its count.
+  const chooseFormats = (formats) => setForm((old) => ({ ...old, contentFormats: formats, deliverables: formats.map((format) => old.deliverables.find((d) => d.format === format) || { format, quantity: 1 }) }));
+  const groups = [["Videos", "video", form.contentFormats.filter((f) => isVideo(f, options))], ["Posts", "post", form.contentFormats.filter((f) => !isVideo(f, options))]].filter(([, , list]) => list.length);
+  const total = (list) => list.reduce((sum, f) => sum + (Number(quantity(f)) || 0), 0);
   const two = "grid gap-5 sm:grid-cols-2";
 
   return (
@@ -69,7 +76,18 @@ export default function CampaignForm({ campaign, options, feePercent, initialSte
       </Card>}
       {step === 3 && <Card title="Which creators do you need?" className="space-y-6">
         <div className={two}><Field label="Platform" required><Select options={options.platforms} value={form.platform} onValue={set("platform")} /></Field><Field label="Number of creators" required><Input type="number" min={1} max={500} value={form.creatorCount} onValue={set("creatorCount")} /></Field></div>
-        <Chips label="Content formats" required options={options.contentFormats} value={form.contentFormats} onValue={set("contentFormats")} />
+        <Chips label="Content formats" required options={options.contentFormats} value={form.contentFormats} onValue={chooseFormats} />
+        <fieldset className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
+          <legend className="px-1 text-sm font-medium">Deliverables per creator <span className="text-blue-300">*</span></legend>
+          <p className="-mt-1 text-xs text-white/55">How many of each format every creator makes for you. Set a format to 0 to leave it out.</p>
+          {!groups.length ? <p className="text-sm text-white/60">Pick content formats above to set how many videos and posts you need.</p> : <div className={two}>
+            {groups.map(([name, unit, list]) => <div key={name}>
+              <div className="mb-2 flex items-baseline justify-between text-xs font-semibold uppercase tracking-wider text-white/50"><span>{name}</span><span className="normal-case tracking-normal text-white/70">{total(list)} {unit}{total(list) === 1 ? "" : "s"}</span></div>
+              <ul className="space-y-2">{list.map((format) => <li key={format} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] py-1.5 pl-3 pr-1.5"><span className="text-sm">{format}</span><span className="w-20 shrink-0"><Input aria-label={`Number of ${format}`} type="number" min={0} max={50} value={quantity(format)} onValue={(value) => setQuantity(format, value)} /></span></li>)}</ul>
+            </div>)}
+          </div>}
+          <Field label="Rounds of edits per video or post" hint="How many times you can ask a creator for changes on each piece. 0 to 10." className="max-w-xs border-t border-white/10 pt-4"><Input type="number" min={0} max={10} value={form.revisions} onValue={set("revisions")} /></Field>
+        </fieldset>
         <div className={two}><Field label="Minimum followers"><Input type="number" min={0} value={form.followersMin} onValue={set("followersMin")} /></Field><Field label="Maximum followers"><Input type="number" min={0} value={form.followersMax} onValue={set("followersMax")} /></Field></div>
       </Card>}
       {step === 4 && <Card title="Budget and timeline" className="space-y-6">
@@ -84,13 +102,9 @@ export default function CampaignForm({ campaign, options, feePercent, initialSte
       {step === 5 && <Card title="The brief" className="space-y-6">
         {options.ai && <div className="space-y-2"><Button small variant="secondary" disabled={ai.busy || !form.productName} onClick={draftBrief}>{ai.busy ? "Drafting…" : "Draft with AI"}</Button><p className="text-xs text-white/55">Fills in product details, instructions and expected outcome. Check everything before you submit.</p><Notice>{ai.error}</Notice></div>}
         <Field label="Product details" required><Textarea rows={5} maxLength={4000} value={form.productDetails} onValue={set("productDetails")} /></Field>
-        <fieldset className="space-y-3"><legend className="mb-2 text-sm font-medium">Deliverables per creator <span className="text-blue-300">*</span></legend>
-          {form.deliverables.map((d, i) => <div key={i} className="flex gap-2"><span className="w-20 shrink-0"><Input aria-label="Quantity" type="number" min={1} max={50} value={d.quantity} onValue={(quantity) => setDeliverable(i, { quantity })} /></span><Select aria-label="Format" options={options.contentFormats} value={d.format} onValue={(format) => setDeliverable(i, { format })} /><Button variant="quiet" onClick={() => set("deliverables")(form.deliverables.filter((_, n) => n !== i))}>Remove</Button></div>)}
-          <Button small variant="secondary" disabled={form.deliverables.length >= 10} onClick={() => set("deliverables")([...form.deliverables, { format: form.contentFormats[form.deliverables.length] || "", quantity: 1 }])}>Add deliverable</Button>
-        </fieldset>
         <Field label="Creative instructions"><Textarea rows={5} maxLength={4000} value={form.instructions} onValue={set("instructions")} /></Field>
         <Field label="Reference links" hint="Separate with commas."><ListInput value={form.referenceLinks} onValue={set("referenceLinks")} /></Field>
-        <div className={two}><Field label="Content usage rights"><Select placeholder={null} options={options.usageRights} value={form.usageRights} onValue={set("usageRights")} /></Field><Field label="Revisions included per deliverable"><Input type="number" min={0} max={10} value={form.revisions} onValue={set("revisions")} /></Field></div>
+        <Field label="Content usage rights" className="max-w-sm"><Select placeholder={null} options={options.usageRights} value={form.usageRights} onValue={set("usageRights")} /></Field>
         <Field label="Exclusivity" hint="For example: no competing skincare brands for 30 days."><Input maxLength={300} value={form.exclusivity} onValue={set("exclusivity")} /></Field>
         <Field label="Expected outcome"><Input maxLength={500} value={form.expectedOutcome} onValue={set("expectedOutcome")} /></Field>
         <Check label="We will ship the product to creators" value={form.shippingRequired} onValue={set("shippingRequired")} />

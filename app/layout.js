@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import Toaster from "./components/Toaster";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${inter.variable} antialiased`}>
       <body className="min-h-screen flex flex-col font-sans">
         {children}
+        <Toaster />
         <Analytics />
       </body>
     </html>

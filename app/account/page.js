@@ -7,13 +7,13 @@ import { Button, Field, Input, Loading, Modal, Notice } from "../components/stud
 import { api, dashboardPath, saveSession } from "../lib/api";
 import { useAction, useUser } from "../lib/hooks";
 
-function ForgotPassword({ onClose }) {
-  const [email, setEmail] = useState("");
+function ForgotPassword({ initialEmail = "", onClose }) {
+  const [email, setEmail] = useState(initialEmail);
   const [sent, setSent] = useState("");
   const { busy, error, run } = useAction();
   return (
     <Modal title="Reset your password" onClose={onClose}>
-      {sent ? <Notice tone="good">{sent}</Notice> : (
+      {sent ? <div className="space-y-4"><Notice tone="good">{sent}</Notice><p className="text-sm text-slate-400">The link opens a page where you choose a new password. Check your spam folder if it does not arrive in a few minutes.</p><Button onClick={onClose}>Back to log in</Button></div> : (
         <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); run(async () => setSent((await api("/auth/forgot", { method: "POST", body: { email }, anonymous: true })).message)); }}>
           <Field label="Email address"><Input type="email" required autoComplete="email" value={email} onValue={setEmail} /></Field>
           <Notice>{error}</Notice>
@@ -31,7 +31,7 @@ function Account() {
   const [register, setRegister] = useState(params.get("mode") === "signup");
   const [accountType, setAccountType] = useState(params.get("type") === "business" ? "business" : "creator");
   const [confirmation, setConfirmation] = useState("");
-  const [forgot, setForgot] = useState(false);
+  const [forgot, setForgot] = useState(null);
   const { busy, error, run, setError } = useAction();
   const next = params.get("next");
   useEffect(() => {
@@ -54,9 +54,8 @@ function Account() {
   if (user) return <Loading label="Opening your studio…" />;
   return (
     <>
-      <AuthForm key={String(register)} register={register} accountType={accountType} onAccountTypeChange={setAccountType} busy={busy} message={error || confirmation} onSubmit={submit} onToggle={() => { setRegister(!register); setError(""); setConfirmation(""); }} />
-      {!register && <p className="mt-5 text-center text-sm"><button type="button" onClick={() => setForgot(true)} className="cursor-pointer font-medium text-blue-300 hover:text-blue-200">Forgot your password?</button></p>}
-      {forgot && <ForgotPassword onClose={() => setForgot(false)} />}
+      <AuthForm key={String(register)} register={register} accountType={accountType} onAccountTypeChange={setAccountType} busy={busy} error={error} message={confirmation} onSubmit={submit} onForgot={(email) => setForgot({ email })} onToggle={() => { setRegister(!register); setError(""); setConfirmation(""); }} />
+      {forgot && <ForgotPassword initialEmail={forgot.email} onClose={() => setForgot(null)} />}
     </>
   );
 }

@@ -257,3 +257,14 @@ body:has(.studio)::-webkit-scrollbar-track,
     display: none; /* Chrome, Safari and Opera */
   }
 }
+
+
+/* Chrome paints autofilled fields light blue; keep them on the dark theme. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #0c0e12 inset;
+  transition: background-color 9999s ease-out 0s;
+}

@@ -33,6 +33,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Login and create account both live on /account; their own form is the call to action there.
+  const isAuthPage = pathname === "/account";
   const isFormPage =
     pathname.startsWith("/onboarding") || pathname === "/contact";
 
@@ -95,7 +97,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           {signedIn ? (
             <button type="button" onClick={signOut} disabled={signingOut} className="h-[44px] px-5 flex items-center text-sm font-semibold text-white border border-white/20 rounded-xl hover:bg-white/10 disabled:opacity-50">Sign out</button>
-          ) : signedIn === false && <>
+          ) : signedIn === false && !isAuthPage && <>
             <a href="/account" className="h-[44px] px-5 flex items-center text-sm font-semibold text-white border border-white/20 rounded-xl hover:bg-white/10 transition-colors">Login</a>
             <a
               href="/contact"
@@ -151,7 +153,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <div className="flex flex-col gap-4 pt-4 border-t border-white/10">
+          {(signedIn || (signedIn === false && !isAuthPage)) && <div className="flex flex-col gap-4 pt-4 border-t border-white/10">
             {signedIn ? (
               <button type="button" onClick={signOut} disabled={signingOut} className="h-[48px] flex items-center justify-center text-sm font-semibold text-white border border-white/20 rounded-xl hover:bg-white/10 disabled:opacity-50">Sign out</button>
             ) : signedIn === false && <>
@@ -227,7 +229,7 @@ export default function Navbar() {
                 </a>
               </div>
             </>}
-          </div>
+          </div>}
         </div>
       </div>
     </nav>

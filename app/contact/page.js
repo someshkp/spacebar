@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Navbar from "../components/Navbar";
+import { toast } from "../lib/toast";
 
 const WEB3FORMS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
@@ -22,7 +23,6 @@ export default function ContactPage() {
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
 
   const isValidEmail = (val) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val?.trim() || "");
@@ -88,12 +88,11 @@ export default function ContactPage() {
     });
 
     if (!isFormValid) {
-      setError("Please fill in all required fields correctly.");
+      toast.error("Please fill in all required fields correctly.");
       return;
     }
 
     setIsSubmitting(true);
-    setError("");
 
     try {
       const payload = {
@@ -130,11 +129,11 @@ ${formData.message || "No specific message provided."}
       if (result.success) {
         setSubmitted(true);
       } else {
-        setError(result.message || "Submission failed. Please try again.");
+        toast.error(result.message || "Submission failed. Please try again.");
       }
     } catch (err) {
       console.error("Submission Error:", err);
-      setError("Network error. Could not reach Web3Forms.");
+      toast.error("Network error. Could not reach Web3Forms.");
     } finally {
       setIsSubmitting(false);
     }
@@ -448,12 +447,6 @@ ${formData.message || "No specific message provided."}
                       />
                     </div>
 
-                    {error && (
-                      <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm font-semibold flex items-center gap-2">
-                        <span>⚠</span> {error}
-                      </div>
-                    )}
-
                     <button
                       type="submit"
                       disabled={isSubmitting}
@@ -508,7 +501,6 @@ ${formData.message || "No specific message provided."}
                   <button
                     onClick={() => {
                       setSubmitted(false);
-                      setError("");
                       setFormData({
                         marketingHeadName: "",
                         company: "",

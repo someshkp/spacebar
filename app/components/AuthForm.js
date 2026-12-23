@@ -1,23 +1,27 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { validateAuth } from '../lib/auth-validation';
+import { toast } from '../lib/toast';
+import PasswordInput from './PasswordInput';
 
 const input = 'mt-2 block h-12 w-full rounded-xl border border-white/10 bg-black/25 px-4 text-sm text-white placeholder:text-white/25 outline-none transition focus:border-accent-blue focus:ring-4 focus:ring-accent-blue/10';
+const box = input.replace('mt-2 ', '');
 
-export default function AuthForm({ register, accountType, onAccountTypeChange, busy, message, onSubmit, onToggle }) {
+export default function AuthForm({ register, accountType, onAccountTypeChange, busy, error, message, onSubmit, onToggle, onForgot }) {
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [confirmationTouched, setConfirmationTouched] = useState(false);
-  const [errors, setErrors] = useState({});
   const mismatch = register && confirmationTouched && confirmation !== password;
+
+  useEffect(() => { if (error) toast.error(error); }, [error]);
 
   function submit(event) {
     const validation = validateAuth(Object.fromEntries(new FormData(event.currentTarget)), register);
-    setErrors(validation);
-    if (Object.keys(validation).length) {
+    const problems = Object.values(validation).filter(Boolean);
+    if (problems.length) {
       event.preventDefault();
+      toast.error(problems.length === 1 ? problems[0] : <><p className="font-medium">Please check your details:</p><ul className="mt-1 list-disc space-y-0.5 pl-5">{problems.map(problem => <li key={problem}>{problem}</li>)}</ul></>);
       const control = event.currentTarget.elements.namedItem(Object.keys(validation)[0]);
       if (control?.focus) control.focus();
       return;
@@ -51,17 +55,7 @@ export default function AuthForm({ register, accountType, onAccountTypeChange, b
       <p className="mb-7 mt-3 text-sm leading-6 text-slate-400">{register ? 'A little about you. A whole world of possibilities.' : 'Pick up where you left off.'}</p>
       {message && <p role="status" className="mb-5 rounded-xl border border-blue-400/30 bg-blue-400/10 p-4 text-sm leading-6 text-blue-100">{message}</p>}
 
-      <form noValidate onSubmit={submit} onBlur={event => {
-        const form = event.currentTarget;
-        const name = event.target.name;
-        if (!name) return;
-        const validation = validateAuth(Object.fromEntries(new FormData(form)), register);
-        setErrors(previous => ({ ...previous, [name]: validation[name] }));
-      }} onInput={event => {
-        const validation = validateAuth(Object.fromEntries(new FormData(event.currentTarget)), register);
-        setErrors(previous => Object.fromEntries(Object.keys(previous).map(name => [name, validation[name]])));
-      }} className="space-y-5" aria-label={register ? 'Create account' : 'Log in'}>
-        {Object.values(errors).some(Boolean) && <div role="alert" className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-200"><p className="font-medium">Please check your details:</p><ul className="mt-2 list-disc space-y-1 pl-5">{Object.entries(errors).filter(([, error]) => error).map(([name, error]) => <li key={name}>{error}</li>)}</ul></div>}
+      <form noValidate onSubmit={submit} className="space-y-5" aria-label={register ? 'Create account' : 'Log in'}>
         <fieldset disabled={busy} className="space-y-5 disabled:opacity-60">
           {register && <>
             <fieldset>
@@ -79,18 +73,19 @@ export default function AuthForm({ register, accountType, onAccountTypeChange, b
           </>}
           <label className="block text-sm font-medium text-slate-200">Email address<input className={input} name="email" type="email" required autoComplete="email" placeholder="you@example.com" /></label>
           <div>
-            <div className="flex items-center justify-between"><label htmlFor="account-password" className="text-sm font-medium text-slate-200">Password</label><button type="button" onClick={() => setShowPassword(!showPassword)} aria-pressed={showPassword} className="text-xs font-medium text-slate-400 transition hover:text-white focus-visible:outline-2 focus-visible:outline-blue-400">{showPassword ? 'Hide passwords' : 'Show passwords'}</button></div>
-            <input id="account-password" className={input} name="password" type={showPassword ? 'text' : 'password'} minLength={register ? 8 : undefined} required autoComplete={register ? 'new-password' : 'current-password'} value={password} onChange={event => setPassword(event.target.value)} placeholder={register ? 'Create a password' : 'Enter your password'} aria-describedby={register ? 'password-help' : undefined} />
+            <label htmlFor="account-password" className="text-sm font-medium text-slate-200">Password</label>
+            <PasswordInput wrapperClassName="mt-2" id="account-password" className={box} name="password" minLength={register ? 8 : undefined} required autoComplete={register ? 'new-password' : 'current-password'} value={password} onChange={event => setPassword(event.target.value)} placeholder={register ? 'Create a password' : 'Enter your password'} aria-describedby={register ? 'password-help' : undefined} />
             {register && <p id="password-help" className="mt-2 text-xs text-slate-500">Use 8–128 characters. Spaces alone are not allowed.</p>}
+            {!register && onForgot && <div className="mt-2 text-right"><button type="button" onClick={event => onForgot(event.currentTarget.form.elements.email.value.trim())} className="cursor-pointer text-xs font-medium text-blue-300 transition hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-blue-400">Forgot password?</button></div>}
           </div>
           {register && <label className="block text-sm font-medium text-slate-200">Confirm password
-            <input className={`${input} ${mismatch ? 'border-rose-400/70 focus:border-rose-400 focus:ring-rose-400/10' : ''}`} name="confirmPassword" type={showPassword ? 'text' : 'password'} required minLength={8} autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)} onBlur={() => setConfirmationTouched(true)} placeholder="Re-enter your password" aria-invalid={mismatch} aria-describedby={mismatch ? 'password-match-error' : undefined} />
+            <PasswordInput wrapperClassName="mt-2" className={`${box} ${mismatch ? 'border-rose-400/70 focus:border-rose-400 focus:ring-rose-400/10' : ''}`} name="confirmPassword" required minLength={8} autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)} onBlur={() => setConfirmationTouched(true)} placeholder="Re-enter your password" aria-invalid={mismatch} aria-describedby={mismatch ? 'password-match-error' : undefined} />
             {mismatch && <span id="password-match-error" role="alert" className="mt-2 block text-xs text-rose-300">Passwords do not match.</span>}
           </label>}
           <button className="mt-1 flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-accent-blue text-sm font-semibold text-white shadow-lg shadow-accent-blue/15 transition hover:bg-accent-blue-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 disabled:cursor-wait" disabled={busy}>{busy ? 'Please wait…' : register ? 'Create account' : 'Log in'}{!busy && <span aria-hidden="true">→</span>}</button>
         </fieldset>
       </form>
-      <p className="mt-6 border-t border-white/10 pt-6 text-center text-sm text-slate-400">{register ? 'Already have an account?' : 'New to Spacebar?'}{' '}<button type="button" className="font-semibold text-accent-blue hover:text-blue-300" disabled={busy} onClick={() => { setErrors({}); setPassword(''); setConfirmation(''); setConfirmationTouched(false); setShowPassword(false); onToggle(); }}>{register ? 'Log in' : 'Create an account'}</button></p>
+      <p className="mt-6 border-t border-white/10 pt-6 text-center text-sm text-slate-400">{register ? 'Already have an account?' : 'New to Spacebar?'}{' '}<button type="button" className="font-semibold text-accent-blue hover:text-blue-300" disabled={busy} onClick={() => { setPassword(''); setConfirmation(''); setConfirmationTouched(false); onToggle(); }}>{register ? 'Log in' : 'Create an account'}</button></p>
     </div>
   </div>;
 }

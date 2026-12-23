@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { toast } from "../../lib/toast";
 import { uploadFile } from "../../lib/api";
 
 export const money = (value) => (value == null ? "—" : `₹${Number(value).toLocaleString("en-IN")}`);
@@ -81,7 +82,13 @@ export const Loading = ({ label = "Loading…" }) => (
     {["h-28", "h-20", "h-20"].map((height, i) => <div key={i} className={`${height} rounded-2xl bg-white/[0.06] motion-safe:animate-pulse`} />)}
   </div>
 );
+// Errors (the default tone) show as a toast; other tones stay inline.
+function ErrorToast({ children }) {
+  useEffect(() => { if (children) toast.error(children); }, [children]);
+  return null;
+}
 export function Notice({ tone = "bad", children }) {
+  if (tone === "bad") return <ErrorToast>{children}</ErrorToast>;
   if (!children) return null;
   const style = { bad: "border-rose-400/30 bg-rose-400/10 text-rose-100", info: "border-blue-400/30 bg-blue-400/10 text-blue-100", warn: "border-amber-300/30 bg-amber-300/10 text-amber-100", good: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100" }[tone];
   return <div role={tone === "bad" ? "alert" : "status"} className={`rounded-xl border px-4 py-3 text-sm leading-6 [overflow-wrap:anywhere] ${style}`}>{children}</div>;
